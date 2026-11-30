@@ -1,0 +1,330 @@
+#
+#
+#____________________Classes_________________
+#
+#
+# from docutils.nodes import status
+
+
+#___Назви класів завжди CamelCase____________
+#
+# class Person:
+#     count = 0
+#     __slots__ = ['name', 'age', 'house']
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def __str__(self):
+#         return f'{self.name} is {self.age} years old {self.house}'
+#         # return str(self.__dict__)      #{'name': 'alex', 'age': 18}
+#     def __repr__(self):
+#         return self.__str__()
+#     def getname(self):
+#         return self.name
+#
+# user = Person("alex", 18)
+# user.house = 44
+# print(user)
+# print(user.name)
+
+# users = [user, ("max", 44)]
+# print(users)
+#
+# class User:
+#
+#     # __counter = 0 # приватний
+#     counter = 0
+#     def __init__(self, name, age):
+#         self.__name = name  # приватна змінна
+#         self.__age = age # протектед
+#
+#     def get_name(self):
+#         return self.__name
+#     def get_age(self):
+#         return self.__age
+#
+#
+# user = User("John", 25)
+# user1 = User("Max", 33)
+# print(user.get_name())
+# print(user.get_age())
+# print(user.get_name())
+# print(user.get_age())
+# print(user.age)
+
+#____доступ до приватних змінних, але не використовується
+# print(User._User__counter)
+# print(user._User__name)
+
+#-------------------------
+# User.counter = 33
+# print(user.counter)
+# print(user1.counter)
+
+
+#_____Наслідування класів____ extends___________
+#
+# class Tools:
+#     def greeting(self):
+#         print("Hello")
+#
+#     def greeting2(self):
+#         print("Hello greeting")
+#
+#
+# class Parent (User, Tools):
+#     def __init__(self, name, age, status):
+#         super().__init__(name, age)
+#         self.status = status
+#     def get_status(self):
+#         return self.status
+# parent = Parent("John", 25, True)
+# print(parent.counter)
+# print(parent.get_name())
+# print(parent.get_age())
+# print(parent.status)
+# print(parent.get_status())
+# parent.greeting()
+# parent.greeting2()
+
+
+#_____get___set_________
+
+# class User:
+#     def __init__(self, name):
+#         self.__name = name
+#     def __get_name(self, password):
+#         if password == '1111':
+#             return self.__name
+#         return 'Error'
+#     def __set_name(self, name):
+#         self.__name = name
+#     def __del_name(self):
+#         del self.__name  # видалити
+#
+# user = User('John')
+
+# class User:
+#     def __init__(self, name):
+#         self.__name = name
+#     @property
+#     def name(self):
+#             return self.__name
+#     @name.setter
+#     def name(self, name):
+#         self.__name = name
+#     @name.deleter
+#     def name(self):
+#         del self.__name  # видалити
+#
+# user = User('John')
+# print(user.name)
+# user.name = 'Sofia'
+# print(user.name)
+# del user.name
+# print(user.name)
+
+
+# class Shape:
+#     def area(self):
+#         print("Area = ", end= '')
+#     def perimeter(self):
+#         print("Perimeter = ", end= '')
+#
+#
+# class Triangle(Shape):
+#     def __init__(self, a, b, c):
+#         self.a = a
+#         self.b = b
+#         self.c = c
+#
+#     def area(self):
+#         super().area()
+#         print(self.a* self.b* self.c)
+#
+#     def perimeter(self):
+#         super().perimeter()
+#         print(self.a- self.b+ self.c)
+#
+# class Rectangle(Shape):
+#     def __init__(self, a,b):
+#        self.a = a
+#        self.b = b
+#
+#     def perimeter(self):
+#         super().perimeter()
+#         print(self.a* self.b)
+#
+#     def area(self):
+#         super().area()
+#         print(self.a* self.b)
+#
+# #
+# triangle = Triangle(5, 2, 3)
+# triangle.area()
+# triangle.perimeter()
+# rectangle = Rectangle(5, 2)
+# rectangle.area()
+# rectangle.perimeter()
+#
+#
+# shapes:list[Shape] = [
+#     triangle,
+#     rectangle,
+#     Triangle(5, 2, 6),
+# ]
+#
+# for shape in shapes:
+#     shape.area()
+#     shape.perimeter()
+
+
+# from abc import ABC, abstractmethod
+#
+# class Shape(ABC):
+#     @abstractmethod
+#     def area(self):
+#         # print("Area = ", end= '')
+#         pass
+#
+#     @abstractmethod
+#     def perimeter(self):
+#         # print("Perimeter = ", end= '')
+#         pass
+#
+# class Triangle(Shape):
+#     def __init__(self, a, b, c):
+#         self.a = a
+#         self.b = b
+#         self.c = c
+#
+#     def area(self):
+#         # super().area()
+#         return self.a* self.b* self.c
+#
+#     def perimeter(self):
+#         # super().perimeter()
+#         return self.a* self.b* self.c
+#
+# class Rectangle(Shape):
+#     def __init__(self, a,b):
+#        self.a = a
+#        self.b = b
+#
+#     def area(self):
+#            # super().area()
+#            return self.a * self.b
+#
+#     def perimeter(self):
+#         # super().perimeter()
+#         return self.a* self.b
+#
+#
+# #
+# triangle = Triangle(5, 2, 3)
+# rectangle = Rectangle(5, 2)
+#
+# shapes:list[Shape] = [
+#     rectangle,
+#     triangle,
+#     Triangle(5, 2, 6),
+# ]
+#
+# for shape in shapes:
+#     # shape.area()
+#     # shape.perimeter()
+#     print(shape.area())
+#     print(shape.perimeter())
+
+
+#_____staticmethod___and___class_method_______
+
+# class User:
+#     count = 10
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     @classmethod
+#     def get_count(cls):
+#         return cls.count
+#
+#     @staticmethod
+#     def greeting():
+#         print("Hello, world!")
+#
+# print(User.get_count())
+# user = User("John", 25)
+# user.greeting()
+# User.greeting()
+
+
+#____перевантаження методів____________
+#
+# from typing import Self
+#
+# class User:
+#
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def __str__(self):
+#         return str(self.__dict__)
+#
+#     def __repr__(self):
+#         return self.__str__()
+#
+#     def __add__(self, other: Self):
+#         return self.age + other.age
+#
+#     def __sub__(self, other: Self):
+#         return self.age - other.age
+#     def __len__(self):
+#         return len(self.name)
+#
+# user1 = User("John", 25)
+# user2 = User("Jane", 35)
+#
+# print(user1 + user2)
+# print(len(user1))
+
+#______Singleton______________
+# #
+# class User:
+#     __instance = None
+#
+#     def __new__(cls, *args, **kwargs):
+#         if not isinstance(cls.__instance, cls):
+#             cls.__instance = super().__new__(cls)
+#
+#         return cls.__instance
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
+#
+#     def __call__(self, value):
+#         self.age += value
+#
+# user1 = User("John", 25)
+# user1(15)
+# # user2 = User("max", 33)
+# print(user1.name)
+# # print(user2.name)
+# print(user1.age)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
