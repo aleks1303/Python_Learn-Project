@@ -315,15 +315,50 @@
 # print(user1.age)
 
 
-
-
-
-
-
-
-
-
-
+# class Array:
+#     def __init__(self, *args):
+#         self.__arr = [*args]
+#
+#     def __str__(self):
+#         return str(self.__arr)
+#
+#     def __len__(self):
+#         return len(self.__arr)
+#
+#     def __setitem__(self, key, value):
+#         self.__arr[key] = value
+#
+#     def __getitem__(self, key):
+#             return self.__arr[key]
+#
+#     def __delitem__(self, key):
+#         del self.__arr[key]
+#
+#     def push(self, item):
+#         self.__arr.append(item)
+#
+#     def map(self, cb):
+#         return Array(*[cb(item) for item in self.__arr])
+#
+#     def filter(self, cb):
+#         return Array(*[item for item in self.__arr if cb(item)])
+#
+#
+# arr = Array(1,2,3,4,5,6,7,8,9,10)
+# # print(arr)
+# #
+# # arr.push(1)
+# # arr.push(2)
+# # arr.push(3)
+# # arr[1]= 55
+# # print(arr[1])
+#
+# arr_map = arr.map(lambda x: x * 2)
+# arr_filter = arr.filter(lambda x: x < 7)
+#
+# print(arr)
+# print(arr_map)
+# print(arr_filter)
 
 
 
